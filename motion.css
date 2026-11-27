@@ -1,0 +1,37 @@
+.reading-progress {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #9a5e73;
+  opacity: .86;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.transfer-cancel {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  padding: .2em .35em;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .folio-reveal {
+    animation: folio-arrive .66s cubic-bezier(.19,.74,.25,1) both;
+  }
+  @keyframes folio-arrive {
+    from { opacity: .4; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .folio-reveal:focus-within { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { display: none; }
+}
+@media print {
+  .reading-progress, .transfer-cancel { display: none !important; }
+  .folio-reveal { animation: none !important; transform: none !important; opacity: 1 !important; }
+}

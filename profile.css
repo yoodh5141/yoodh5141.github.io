@@ -1,0 +1,95 @@
+/* Opening spread */
+.profile-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(110deg, #f5dce0 0%, #f1d4da 54%, #f4dce0 100%);
+  border-bottom: 1px solid #d6b6bd;
+}
+.profile-interior {
+  width: min(100% - clamp(4rem, 12vw, 12rem), 71rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 5vw, 5rem) 0 clamp(3.25rem, 5.4vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+  grid-template-areas: "title portrait" "bio portrait";
+  gap: 1.9rem clamp(3rem, 8vw, 9rem);
+  align-items: center;
+}
+.profile-heading { grid-area: title; align-self: end; }
+.profile-heading h1 {
+  font: 400 clamp(5.5rem, 8.8vw, 8.3rem)/1 var(--display);
+  letter-spacing: -.08em;
+  color: #352629;
+  margin: .35rem 0 .55rem -.055em;
+}
+.profile-heading h1 span { color: #79505c; }
+.profile-heading h1 em { font-weight: inherit; }
+.profile-heading .tagline { font-size: clamp(1.15rem, 2vw, 1.56rem); color: #4d353f; }
+.profile-copy { grid-area: bio; align-self: start; border-top: 1px solid #b997a1; padding-top: 1.5rem; }
+.profile-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-bottom: .85rem; }
+.profile-name h2 { font-size: clamp(1.9rem, 2.8vw, 2.8rem); letter-spacing: -.07em; line-height: 1.14; }
+.profile-name p { font-weight: 650; font-size: 1.02rem; color: #634955; }
+.profile-copy > p { max-width: 38em; font-size: 1.02rem; line-height: 1.83; letter-spacing: -.035em; color: #4d4145; }
+.profile-copy > p + p { margin-top: .62rem; }
+.profile-aside { grid-area: portrait; justify-self: center; width: min(100%, 18rem); }
+.profile-print {
+  margin: 0;
+  padding: clamp(.45rem, .7vw, .66rem);
+  background: #fffdfb;
+  box-shadow: 0 1px 2px #56323a22, 0 8px 22px #59334018;
+  transform: rotate(1.5deg);
+}
+.profile-print img { width: 100%; height: auto; }
+.profile-facts { display: grid; gap: .36rem; margin: 1.35rem .5rem 0; font-size: .94rem; color: #49383e; }
+.profile-facts div { display: flex; align-items: baseline; }
+.profile-facts dt { width: 5rem; color: #705b63; }
+.profile-facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin-top: 1.35rem; }
+.profile-links a { font-weight: 650; font-size: .96rem; }
+.profile-links a:first-child { border-radius: 2rem; padding: .7rem 1.12rem; background: #48353c; color: #fffaf8; }
+.profile-links a:last-child { text-decoration: underline; text-underline-offset: .27em; text-decoration-color: #9e7d88; }
+.profile-links a:hover { text-decoration: underline; text-underline-offset: .27em; }
+.profile-cover .paper { inset: auto 0 0 auto; width: 25%; height: 6rem; z-index: -1; opacity: .72; }
+.portfolio-home .archive-inner { max-width: 71rem; padding: clamp(2rem, 4.8vw, 4.6rem) 0 0; width: min(100% - clamp(4rem, 12vw, 12rem), 71rem); }
+@media (min-width: 881px) {
+  .portfolio-home .entry { grid-template-columns: minmax(13rem, .58fr) minmax(0, 1.42fr); gap: clamp(2rem, 4vw, 4rem); padding: 1.7rem 0; }
+  .portfolio-home .thumb, .portfolio-home .type-tile { aspect-ratio: 1.9; }
+  .portfolio-home .entry-text { max-width: 40rem; }
+}
+@media (max-width: 760px) {
+  .profile-interior { width: calc(100% - 2 * var(--pad)); grid-template-columns: minmax(0, 1fr) minmax(9rem, 29%); gap: 1.45rem 1.6rem; padding: 2.6rem 0; }
+  .profile-heading h1 { font-size: clamp(4.5rem, 12vw, 5.8rem); }
+  .profile-aside { align-self: center; }
+  .profile-facts { margin: 1.1rem 0 0; line-height: 1.4; }
+  .profile-facts dt { width: 4.4rem; }
+  .portfolio-home .archive-inner { width: calc(100% - 2 * var(--pad)); }
+}
+@media (max-width: 560px) {
+  .masthead .brand-name { display: none; }
+  .masthead nav { gap: clamp(.55rem, 3.3vw, 1rem); font-size: .89rem; }
+  .masthead nav .print { padding-left: .65rem; }
+  .profile-interior { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "portrait" "bio"; gap: 1.25rem; padding: 1.65rem 0 2.15rem; }
+  .profile-heading h1 { font-size: clamp(4.25rem, 18.8vw, 6rem); margin-top: .3rem; }
+  .profile-heading .tagline { font-size: 1.13rem; }
+  .profile-aside { display: flex; width: 100%; align-items: center; justify-content: flex-start; gap: clamp(1.35rem, 6vw, 2rem); }
+  .profile-print { width: clamp(6.5rem, 27vw, 8.5rem); flex-shrink: 0; padding: .35rem; }
+  .profile-facts { margin: 0; gap: .5rem; }
+  .profile-facts dt { width: 4.3rem; }
+  .profile-copy { padding-top: 1rem; }
+  .profile-copy > p { font-size: 1rem; line-height: 1.72; }
+  .profile-links { margin-top: 1.1rem; }
+  .profile-cover .paper { height: 3.5rem; }
+}
+@media print {
+  .profile-interior { width: 92%; padding: 10mm 0; grid-template-columns: 1fr 48mm; grid-template-areas: "title portrait" "bio portrait"; gap: 5mm 12mm; }
+  .profile-heading h1 { font-size: 46pt; }
+  .profile-cover .paper, .profile-links { display: none; }
+  .profile-cover { break-inside: avoid; }
+  .profile-copy { padding-top: 4mm; }
+  .profile-copy > p { line-height: 1.5; }
+  .profile-aside { display: block; width: 42mm; }
+  .profile-print { width: 100%; }
+  .profile-facts { margin: 3mm 0 0; }
+  .portfolio-home .archive-inner { width: 100%; padding-top: 5mm; }
+}
